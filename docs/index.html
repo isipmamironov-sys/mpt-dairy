@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Дневник МПТ</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --page: #14101d;
+      --panel: #21182c;
+      --header: #39234f;
+      --border: #49355e;
+      --text: #f2eafb;
+      --muted: #c8b6db;
+      --accent: #ddbbff;
+      --control: #30213f;
+      --control-text: #f2eafb;
+      --primary: #64349a;
+      --primary-text: #f2eafb;
+      --badge: #30213f;
+      --badge-text: #f2eafb;
+      --link: #ddbbff;
+      --focus: #bd96ef;
+      --scroll: #9870bd;
+      --font-family: system-ui, sans-serif;
+      --base-size: 16px;
+      --heading-size: 24px;
+      --mark-size: 18px;
+      background: var(--page);
+      color: var(--text);
+      font: var(--base-size)/1.4 var(--font-family);
+      scrollbar-color: var(--scroll) var(--page);
+      accent-color: var(--accent);
+    }
+
+    body { margin: 0; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='240' viewBox='0 0 280 240'%3E%3Cg fill='none' stroke='%23e8c66a' stroke-width='2' opacity='.55'%3E%3Cpath d='M0 38 C35 8 65 68 100 38 S165 8 200 38 S245 68 280 38'/%3E%3Cpath d='M25 28v18M81 34v18M139 27v18M198 34v18M255 29v18'/%3E%3C/g%3E%3Cg stroke='%23f4dfb5' stroke-width='2'%3E%3Ccircle cx='25' cy='48' r='4' fill='%23c94b50'/%3E%3Ccircle cx='81' cy='52' r='4' fill='%23b8d89a'/%3E%3Ccircle cx='139' cy='45' r='4' fill='%23f2cf73'/%3E%3Ccircle cx='198' cy='52' r='4' fill='%23c94b50'/%3E%3Ccircle cx='255' cy='47' r='4' fill='%23b8d89a'/%3E%3C/g%3E%3Cg font-family='sans-serif' font-size='27' fill='%23d9e8f2' opacity='.7'%3E%3Ctext x='26' y='117'%3E%E2%9D%84%3C/text%3E%3Ctext x='124' y='173'%3E%E2%9D%84%3C/text%3E%3Ctext x='226' y='211'%3E%E2%9D%84%3C/text%3E%3C/g%3E%3Cg stroke='%23f4dfb5' stroke-width='3'%3E%3Cpath d='M191 83h22v29c0 9 7 12 16 16l11 5c9 4 6 16-4 16h-29c-13 0-21-9-21-22V99h5z' fill='%23a84350'/%3E%3Cpath d='M190 88h25M187 151h31'/%3E%3Cpath d='M55 161h21v27c0 8 6 11 14 14l10 5c8 4 5 15-4 15H69c-12 0-19-8-19-20v-27h5z' fill='%233d7880'/%3E%3Cpath d='M54 166h24M51 222h29'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 240px;
+  background-repeat: repeat;
+}
+
+body.christmas-theme::before {
+  opacity: .38;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 0;
+  width: clamp(120px, 20vw, 220px);
+  aspect-ratio: 260 / 320;
+  pointer-events: none;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='320' viewBox='0 0 260 320'%3E%3Cg fill='%232f6b45' stroke='%2395bd82' stroke-width='2'%3E%3Cpath d='M130 35 82 105h27l-42 60h34l-49 70h156l-49-70h34l-42-60h27z'/%3E%3C/g%3E%3Cpath fill='%238b5a35' d='M119 235h22v42h-22z'/%3E%3Cg fill='none' stroke='%23e8c66a' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M94 122q36 26 72 0M80 169q50 32 100 0M67 218q63 36 126 0'/%3E%3C/g%3E%3Cg fill='%23c94b50'%3E%3Ccircle cx='111' cy='132' r='6'/%3E%3Ccircle cx='151' cy='158' r='6'/%3E%3Ccircle cx='103' cy='195' r='6'/%3E%3Ccircle cx='166' cy='207' r='6'/%3E%3C/g%3E%3Cpath fill='%23e8c66a' d='m130 15 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z'/%3E%3C/svg%3E") left bottom / contain no-repeat;
+}
+
+body.christmas-theme::after {
+  opacity: .42;
+}
+
+@media (max-width: 600px) {
+  body::after {
+    left: 8px;
+    bottom: 8px;
+    width: 110px;
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+    html.theme-open { overflow: hidden; }
+    main { width: min(100%, 870px); margin: auto; padding: 16px; }
+
+    header, .panel, #diary > section, footer {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    header { background: var(--header); }
+    footer { overflow-wrap: anywhere; }
+    h1, h2, h3 { margin: 0 0 8px; overflow-wrap: anywhere; }
+    h1 { font-size: calc(var(--heading-size) * 1.33); }
+    h2 { font-size: var(--heading-size); }
+    h3 { font-size: calc(var(--heading-size) * .83); }
+    p { margin: 8px 0 0; }
+    .muted, small { color: var(--muted); }
+    a { color: var(--link); }
+
+    .controls, .date-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .controls + .controls, details, #heading { margin-top: 12px; }
+
+    button, input, select {
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--control);
+      color: var(--control-text);
+      font: inherit;
+    }
+
+    button, summary, input[type="color"] { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+
+    :is(button, input, select, summary, a):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    #load, #go-date {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    #heading, .pair, summary { color: var(--accent); }
+    #date-error:empty, #theme-status:empty { display: none; }
+
+    .theme-trigger {
+      position: fixed;
+      inset-block-start: clamp(84px, 22vh, 240px);
+      inset-inline-end: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+      border-inline-end: 0;
+      border-radius: 12px 0 0 12px;
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .theme-trigger:focus-visible { outline-offset: -4px; }
+
+    .theme-trigger svg {
+      inline-size: 24px;
+      block-size: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(440px, 100%);
+      max-width: 100%;
+      height: 100%;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-inline-start: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .theme-drawer[open] {
+      display: flex;
+      flex-direction: column;
+      animation: drawer-in .22s ease-out;
+    }
+
+    .theme-drawer::backdrop { background: rgb(0 0 0 / .38); }
+
+    @keyframes drawer-in {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-drawer[open] { animation: none; }
+    }
+
+    .drawer-heading {
+      display: flex;
+      flex: 0 0 auto;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      height: 44px;
+      padding: 0;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .drawer-content {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px;
+    }
+
+    .theme-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+
+    .theme-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .theme-tab-panel[hidden] { display: none; }
+
+    .preset-list, .theme-grid {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 20px;
+    }
+
+    .preset-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 62px;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--control);
+      color: var(--control-text);
+    }
+
+    .preset-button[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .preset-info { display: grid; gap: 3px; }
+    .preset-info small { color: var(--muted); }
+    .preset-swatch { display: flex; flex: 0 0 auto; gap: 4px; }
+    .preset-swatch i {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+    }
+
+    .theme-field {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .theme-field input[type="color"] { width: 54px; padding: 4px; }
+    .theme-field input[type="number"] { width: 5em; }
+
+    .lesson {
+      display: grid;
+      grid-template-columns: minmax(40px, auto) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .lesson.has-marks {
+      grid-template-columns: minmax(40px, auto) minmax(0, 1fr) fit-content(40%);
+    }
+
+    .lesson-info small { display: block; margin-top: 4px; }
+
+    .marks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: block;
+      max-width: 100%;
+      padding: 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--badge);
+      color: var(--badge-text);
+      font-size: var(--mark-size);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-extra {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .journal-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(40%);
+      gap: 12px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      main { padding-inline-end: 52px; }
+    }
+
+    @media (max-width: 480px) {
+      main { padding-inline-start: 8px; }
+      .lesson, .journal-entry { gap: 8px; }
+      .lesson { grid-template-columns: minmax(24px, auto) minmax(0, 1fr); }
+      .lesson.has-marks {
+        grid-template-columns: minmax(24px, auto) minmax(0, 1fr) fit-content(40%);
+      }
+    }
+    @media (max-width: 600px) {
+  main {
+    width: 100%;
+    padding: 10px 10px calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  header, .panel, #diary > section, footer {
+    padding: 12px;
+  }
+
+  .controls > button {
+    flex: 1 1 9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .date-form {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #date {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lesson.has-marks {
+    grid-template-columns: minmax(24px, auto) minmax(0, 1fr) fit-content(42%);
+    gap: 8px;
+  }
+
+  .theme-trigger {
+    inset-block-start: auto;
+    inset-block-end: calc(12px + env(safe-area-inset-bottom, 0px));
+    inset-inline-end: calc(12px + env(safe-area-inset-right, 0px));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .theme-drawer {
+    width: 100%;
+  }
+
+  .theme-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theme-tab {
+    padding-inline: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .preset-button {
+    flex-wrap: wrap;
+  }
+}
+  </style>
+</head>
+<body>
+
+<button id="toggle-theme" class="theme-trigger" type="button"
+        aria-label="Открыть оформление"
+        title="Оформление"
+        aria-haspopup="dialog"
+        aria-controls="theme-panel"
+        aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M10 2h4l.6 2.6 2 .9 2.4-1.2 2.8 2.8-1.2 2.4.9 2 2.5.6v4l-2.5.6-.9 2 1.2 2.4-2.8 2.8-2.4-1.2-2 .9-.6 2.6h-4l-.6-2.6-2-.9-2.4 1.2L2.2 21l1.2-2.4-.9-2L0 16v-4l2.5-.6.9-2-1.2-2.4L5 4.2l2.4 1.2 2-.9z"
+          transform="translate(2 -1) scale(.83)"/>
+    <circle cx="12" cy="10.6" r="3"/>
+  </svg>
+</button>
+
+<main>
+  <header>
+    <h1>Дневник МПТ</h1>
+    <p class="muted">Личное расписание</p>
+  </header>
+
+  <div class="panel">
+    <div class="controls">
+      <button id="connect" type="button">Подключить кабинет МПТ</button>
+      <button id="load" type="button">Загрузить расписание</button>
+    </div>
+    <div class="controls">
+      <button id="prev" type="button" aria-label="Предыдущая неделя">‹ Неделя</button>
+      <form id="date-form" class="date-form" novalidate>
+        <input id="date" type="date" aria-label="Дата в нужной неделе"
+               aria-describedby="date-hint date-error"
+               min="1900-01-01" max="2100-12-31" required>
+        <button id="go-date" type="submit">Перейти</button>
+      </form>
+      <button id="next" type="button" aria-label="Следующая неделя">Неделя ›</button>
+      <button id="today" type="button">Текущая неделя</button>
+    </div>
+    <p id="date-hint" class="muted">Введи или выбери дату, затем нажми «Перейти».</p>
+    <p id="date-error" role="alert"></p>
+
+    <h2 id="heading"></h2>
+    <p id="status" class="muted" role="status">Подключи кабинет, чтобы загрузить расписание.</p>
+
+    <details>
+      <summary>Период личного расписания</summary>
+      <p id="period" class="muted"></p>
+      <p class="muted">Если МПТ не указал обе границы, их можно задать вручную.</p>
+      <div class="controls">
+        <label>С <input id="from" type="date"></label>
+        <label>По <input id="to" type="date"></label>
+      </div>
+    </details>
+  </div>
+
+  <div id="diary"></div>
+
+  <footer>
+    Обратная связь: <a href="mailto:isip_m.a.mironov@mpt.ru">isip_m.a.mironov@mpt.ru</a>
+  </footer>
+</main>
+
+<dialog id="theme-panel" class="theme-drawer"
+        aria-labelledby="theme-heading"
+        aria-describedby="theme-description">
+  <div class="drawer-heading">
+    <div>
+      <h2 id="theme-heading">Оформление</h2>
+      <p id="theme-description" class="muted">Выбери готовую тему или настрой страницу вручную.</p>
+    </div>
+    <button id="close-theme" class="drawer-close" type="button"
+            aria-label="Закрыть оформление" title="Закрыть" autofocus>×</button>
+  </div>
+
+  <div class="theme-tabs" role="tablist" aria-label="Разделы оформления">
+    <button id="tab-presets" class="theme-tab" type="button" role="tab"
+            aria-selected="true" aria-controls="panel-presets" tabindex="0">
+      Готовые варианты
+    </button>
+    <button id="tab-advanced" class="theme-tab" type="button" role="tab"
+            aria-selected="false" aria-controls="panel-advanced" tabindex="-1">
+      Расширенные настройки
+    </button>
+  </div>
+
+  <div class="drawer-content">
+    <section id="panel-presets" class="theme-tab-panel" role="tabpanel"
+             aria-labelledby="tab-presets">
+      <h3>Выбери оформление</h3>
+      <p class="muted">Нажми на вариант — тема применится сразу.</p>
+      <div id="preset-list" class="preset-list"></div>
+      <button id="reset-theme-presets" type="button">Вернуть стандартное оформление</button>
+      <p id="preset-status" class="muted" role="status"></p>
+    </section>
+
+    <section id="panel-advanced" class="theme-tab-panel" role="tabpanel"
+             aria-labelledby="tab-advanced" hidden>
+      <h3>Шрифт и размеры</h3>
+      <div id="theme-font-fields" class="theme-grid"></div>
+
+      <h3>Цвета страницы</h3>
+      <div id="theme-color-fields" class="theme-grid"></div>
+
+      <button id="reset-theme-advanced" type="button">Сбросить настройки</button>
+      <p id="theme-status" class="muted" role="status"></p>
+    </section>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const dayMs = 86_400_000;
+  const dateOf = iso => new Date(`${iso}T00:00:00Z`);
+  const isoOf = date => date.toISOString().slice(0, 10);
+  const add = (date, days) => new Date(date.getTime() + days * dayMs);
+  const monday = date => add(date, -((date.getUTCDay() + 6) % 7));
+
+  const formatDate = new Intl.DateTimeFormat("ru-RU", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+  });
+  const formatDay = new Intl.DateTimeFormat("ru-RU", {
+    weekday: "long", day: "numeric", month: "long", timeZone: "UTC"
+  });
+
+  let snapshot = null;
+  let busy = false;
+  let activeDate = moscowToday();
+
+  function moscowToday() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const get = key => parts.find(part => part.type === key).value;
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  }
+
+  function node(tag, text, className) {
+    const item = document.createElement(tag);
+    if (text != null) item.textContent = text;
+    if (className) item.className = className;
+    return item;
+  }
+
+  const themeKey = "mpt-diary-theme-v1";
+
+  const fonts = {
+    system: ["Системный", "system-ui, sans-serif"],
+    arial: ["Arial", "Arial, sans-serif"],
+    verdana: ["Verdana", "Verdana, sans-serif"],
+    georgia: ["Georgia", "Georgia, serif"],
+    times: ["Times New Roman", "'Times New Roman', serif"],
+    mono: ["Моноширинный", "'Courier New', monospace"]
+  };
+
+  const sizes = [
+    ["base-size", "Основной текст, px", 16, 12, 26],
+    ["heading-size", "Заголовки, px", 24, 16, 36],
+    ["mark-size", "Отметки, px", 18, 12, 30]
+  ];
+
+  const colors = [
+    ["page", "Фон страницы", "#14101d"],
+    ["panel", "Фон блоков, панели и подвала", "#21182c"],
+    ["header", "Фон шапки", "#39234f"],
+    ["border", "Рамки и разделители", "#49355e"],
+    ["text", "Основной текст", "#f2eafb"],
+    ["muted", "Подписи и подсказки", "#c8b6db"],
+    ["accent", "Акцентные заголовки и номера пар", "#ddbbff"],
+    ["control", "Фон кнопок и полей", "#30213f"],
+    ["control-text", "Текст кнопок и полей", "#f2eafb"],
+    ["primary", "Фон основных кнопок и шестерёнки", "#64349a"],
+    ["primary-text", "Текст основных кнопок и значка", "#f2eafb"],
+    ["badge", "Фон плашек отметок", "#30213f"],
+    ["badge-text", "Текст отметок", "#f2eafb"],
+    ["link", "Ссылки", "#ddbbff"],
+    ["focus", "Рамка при фокусе", "#bd96ef"],
+    ["scroll", "Полоса прокрутки", "#9870bd"]
+  ];
+
+  const defaults = {
+    scheme: "dark",
+    font: "system",
+    holiday: false,
+    "base-size": 16,
+    "heading-size": 24,
+    "mark-size": 18
+  };
+  for (const [key, , value] of colors) defaults[key] = value;
+
+  const presets = [
+    {
+      id: "violet",
+      name: "Фиолетовая",
+      description: "Тёмная тема по умолчанию",
+      values: {}
+    },
+    {
+      id: "light",
+      name: "Светлая",
+      description: "Светлый фон и контрастный текст",
+      values: {
+        scheme: "light",
+        page: "#f3f4f8",
+        panel: "#ffffff",
+        header: "#e7e9f2",
+        border: "#c5cada",
+        text: "#202435",
+        muted: "#586174",
+        accent: "#56329a",
+        control: "#f0f1f6",
+        "control-text": "#202435",
+        primary: "#56329a",
+        "primary-text": "#ffffff",
+        badge: "#ece9f4",
+        "badge-text": "#282038",
+        link: "#56329a",
+        focus: "#7854bf",
+        scroll: "#8b8fa1"
+      }
+    },
+    {
+      id: "ocean",
+      name: "Океан",
+      description: "Глубокие синие и бирюзовые оттенки",
+      values: {
+        page: "#081923",
+        panel: "#102a38",
+        header: "#15394b",
+        border: "#27566a",
+        text: "#e6f6fa",
+        muted: "#b0d0dc",
+        accent: "#7fe0e3",
+        control: "#173747",
+        "control-text": "#e6f6fa",
+        primary: "#167d8a",
+        "primary-text": "#ffffff",
+        badge: "#173747",
+        "badge-text": "#e6f6fa",
+        link: "#7fe0e3",
+        focus: "#8be8ea",
+        scroll: "#438a9d"
+      }
+    },
+    {
+      id: "forest",
+      name: "Лес",
+      description: "Спокойные зелёные оттенки",
+      values: {
+        page: "#111b16",
+        panel: "#1b2a20",
+        header: "#263c2c",
+        border: "#405c46",
+        text: "#edf5e9",
+        muted: "#bfd0b9",
+        accent: "#b8e3a6",
+        control: "#26382b",
+        "control-text": "#edf5e9",
+        primary: "#4f7d48",
+        "primary-text": "#ffffff",
+        badge: "#26382b",
+        "badge-text": "#edf5e9",
+        link: "#b8e3a6",
+        focus: "#c8eca8",
+        scroll: "#71946b"
+      }
+    }    ,
+    {
+      id: "graphite",
+      name: "Тёмная",
+      description: "Глубокие графитовые оттенки",
+      values: {
+        scheme: "dark",
+        page: "#0b0b0d",
+        panel: "#151518",
+        header: "#1d1d21",
+        border: "#323238",
+        text: "#f1f0ed",
+        muted: "#aaa8a3",
+        accent: "#d2c4a5",
+        control: "#222226",
+        "control-text": "#f1f0ed",
+        primary: "#49433b",
+        "primary-text": "#ffffff",
+        badge: "#222226",
+        "badge-text": "#f1f0ed",
+        link: "#d8c9a7",
+        focus: "#c7b893",
+        scroll: "#65615a"
+      }
+    },
+    {
+      id: "sunset",
+      name: "Закат",
+      description: "Тёплые оранжевые и золотистые оттенки",
+      values: {
+        scheme: "dark",
+        page: "#21130f",
+        panel: "#352018",
+        header: "#4b2a1c",
+        border: "#70452e",
+        text: "#fff0e4",
+        muted: "#d8b8a0",
+        accent: "#ffc078",
+        control: "#45291c",
+        "control-text": "#fff0e4",
+        primary: "#b85c32",
+        "primary-text": "#ffffff",
+        badge: "#45291c",
+        "badge-text": "#fff0e4",
+        link: "#ffc078",
+        focus: "#ffd09a",
+        scroll: "#a66b48"
+      }
+    },
+    {
+      id: "christmas",
+      name: "Рождественская",
+      description: "Еловый зелёный, бордовый и золотистые акценты",
+      values: {
+        holiday: true,
+        scheme: "dark",
+        page: "#111813",
+        panel: "#1b2820",
+        header: "#263b2e",
+        border: "#465b49",
+        text: "#f4f1e7",
+        muted: "#c5cbbd",
+        accent: "#e8c66a",
+        control: "#28372d",
+        "control-text": "#f4f1e7",
+        primary: "#8b3541",
+        "primary-text": "#ffffff",
+        badge: "#28372d",
+        "badge-text": "#f4f1e7",
+        link: "#e8c66a",
+        focus: "#f1d987",
+        scroll: "#75866e"
+      }
+    }
+  ];
+
+  function normalizedTheme(raw) {
+    const result = { ...defaults };
+
+    if (raw && typeof raw === "object") {
+      if (Object.prototype.hasOwnProperty.call(fonts, raw.font)) {
+        result.font = raw.font;
+      }
+
+      if (raw.scheme === "light" || raw.scheme === "dark") {
+        result.scheme = raw.scheme;
+      }
+
+      result.holiday = raw.holiday === true;
+
+      for (const [key, , , min, max] of sizes) {
+        const value = raw[key];
+        if (Number.isInteger(value) && value >= min && value <= max) {
+          result[key] = value;
+        }
+      }
+
+      for (const [key] of colors) {
+        const value = raw[key];
+        if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) {
+          result[key] = value;
+        }
+      }
+    }
+
+    return result;
+  }
+
+  function readTheme() {
+    try {
+      return normalizedTheme(JSON.parse(localStorage.getItem(themeKey)));
+    } catch {
+      return normalizedTheme(null);
+    }
+  }
+
+  let theme = readTheme();
+  const themeInputs = new Map();
+
+  function applyTheme() {
+    const style = document.documentElement.style;
+    document.documentElement.style.colorScheme = theme.scheme;
+    document.body.classList.toggle("christmas-theme", theme.holiday);
+    style.setProperty("--font-family", fonts[theme.font][1]);
+    for (const [key] of sizes) style.setProperty(`--${key}`, `${theme[key]}px`);
+    for (const [key] of colors) style.setProperty(`--${key}`, theme[key]);
+  }
+
+  function saveTheme() {
+    try {
+      localStorage.setItem(themeKey, JSON.stringify(theme));
+      $("theme-status").textContent = "";
+      return true;
+    } catch {
+      $("theme-status").textContent =
+        "Браузер не сохранил оформление. В этой вкладке оно применено.";
+      return false;
+    }
+  }
+
+  function sameTheme(a, b) {
+    const left = normalizedTheme(a);
+    const right = normalizedTheme(b);
+    return Object.keys(defaults).every(key => left[key] === right[key]);
+  }
+
+  function currentPresetId() {
+    const found = presets.find(preset =>
+      sameTheme(theme, { ...defaults, ...preset.values })
+    );
+    return found?.id ?? "";
+  }
+
+  function renderPresets() {
+    const list = $("preset-list");
+    list.replaceChildren();
+    const selectedId = currentPresetId();
+
+    for (const preset of presets) {
+      const button = node("button", null, "preset-button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(preset.id === selectedId));
+
+      const info = node("span", null, "preset-info");
+      info.append(node("strong", preset.name));
+      info.append(node("small", preset.description));
+
+      const swatches = node("span", null, "preset-swatch");
+      swatches.setAttribute("aria-hidden", "true");
+      const colorsToShow = [
+        preset.values.page ?? defaults.page,
+        preset.values.panel ?? defaults.panel,
+        preset.values.primary ?? defaults.primary,
+        preset.values.accent ?? defaults.accent
+      ];
+      for (const color of colorsToShow) {
+        const swatch = document.createElement("i");
+        swatch.style.backgroundColor = color;
+        swatches.append(swatch);
+      }
+
+      button.append(info, swatches);
+      button.onclick = () => {
+        theme = normalizedTheme({ ...defaults, ...preset.values });
+        syncThemeFields();
+        applyTheme();
+        const saved = saveTheme();
+        renderPresets();
+        $("preset-status").textContent = saved
+          ? `Применена тема «${preset.name}».`
+          : `Тема «${preset.name}» применена в этой вкладке.`;
+      };
+
+      list.append(button);
+    }
+  }
+
+  function addThemeField(group, key, label, input) {
+    const field = node("label", null, "theme-field");
+    field.append(node("span", label), input);
+    $(group).append(field);
+    themeInputs.set(key, input);
+  }
+
+  function syncThemeFields() {
+    for (const [key, input] of themeInputs) input.value = theme[key];
+  }
+
+  function setupThemeFields() {
+    const font = node("select");
+    for (const [key, [label]] of Object.entries(fonts)) {
+      const option = node("option", label);
+      option.value = key;
+      font.append(option);
+    }
+
+    addThemeField("theme-font-fields", "font", "Шрифт", font);
+    font.onchange = () => {
+      theme.font = font.value;
+      applyTheme();
+      saveTheme();
+      renderPresets();
+    };
+
+    for (const [key, label, , min, max] of sizes) {
+      const input = node("input");
+      input.type = "number";
+      input.min = min;
+      input.max = max;
+      input.step = 1;
+      input.required = true;
+      addThemeField("theme-font-fields", key, label, input);
+
+      input.oninput = () => {
+        if (!input.validity.valid) return;
+        theme[key] = input.valueAsNumber;
+        applyTheme();
+        saveTheme();
+        renderPresets();
+      };
+      input.onblur = () => { input.value = theme[key]; };
+    }
+
+    for (const [key, label] of colors) {
+      const input = node("input");
+      input.type = "color";
+      addThemeField("theme-color-fields", key, label, input);
+
+      input.oninput = () => {
+        theme[key] = input.value;
+        applyTheme();
+        renderPresets();
+      };
+      input.onchange = () => {
+        theme[key] = input.value;
+        applyTheme();
+        saveTheme();
+        renderPresets();
+      };
+    }
+  }
+
+  function setupTabs() {
+    const tabs = [$("tab-presets"), $("tab-advanced")];
+    const panels = [$("panel-presets"), $("panel-advanced")];
+
+    function selectTab(index, moveFocus = false) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+      if (moveFocus) tabs[index].focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.onclick = () => selectTab(index);
+      tab.onkeydown = event => {
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectTab(next, true);
+      };
+    });
+  }
+
+  function setupTheme() {
+    setupThemeFields();
+    setupTabs();
+
+    const trigger = $("toggle-theme");
+    const drawer = $("theme-panel");
+
+    trigger.onclick = () => {
+      if (drawer.open) return;
+      drawer.showModal();
+      document.documentElement.classList.add("theme-open");
+      trigger.setAttribute("aria-expanded", "true");
+    };
+
+    $("close-theme").onclick = () => drawer.close();
+
+    drawer.addEventListener("close", () => {
+      document.documentElement.classList.remove("theme-open");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.focus({ preventScroll: true });
+    });
+
+    let pressedOutside = false;
+
+    function outsideDrawer(event) {
+      const rect = drawer.getBoundingClientRect();
+      return event.target === drawer && (
+        event.clientX < rect.left || event.clientX >= rect.right ||
+        event.clientY < rect.top || event.clientY >= rect.bottom
+      );
+    }
+
+    drawer.addEventListener("pointerdown", event => {
+      pressedOutside = outsideDrawer(event);
+    });
+
+    drawer.addEventListener("click", event => {
+      if (pressedOutside && outsideDrawer(event)) drawer.close();
+      pressedOutside = false;
+    });
+
+    $("reset-theme-presets").onclick = () => {
+      theme = normalizedTheme(null);
+      syncThemeFields();
+      applyTheme();
+      const saved = saveTheme();
+      renderPresets();
+      $("preset-status").textContent = saved
+        ? "Стандартное оформление восстановлено."
+        : "Стандартное оформление применено в этой вкладке.";
+    };
+
+    $("reset-theme-advanced").onclick = () => {
+      theme = normalizedTheme(null);
+      syncThemeFields();
+      applyTheme();
+      const saved = saveTheme();
+      renderPresets();
+      $("theme-status").textContent = saved
+        ? "Стандартное оформление восстановлено."
+        : "Стандартное оформление применено в этой вкладке.";
+    };
+
+    applyTheme();
+    syncThemeFields();
+    renderPresets();
+  }
+
+  function bounds() {
+    const dates = (String(snapshot.period ?? "").match(/\b\d{2}\.\d{2}\.\d{4}\b/g) || [])
+      .map(value => value.split(".").reverse().join("-"))
+      .filter(value => {
+        const date = dateOf(value);
+        return Number.isFinite(date.getTime()) && isoOf(date) === value;
+      });
+
+    if (dates.length === 2 && dates[0] <= dates[1]) return dates;
+
+    const from = $("from").value;
+    const to = $("to").value;
+    return from && to && from <= to ? [from, to] : null;
+  }
+
+  function weekType(start) {
+    const referenceType = snapshot?.weekType;
+    const referenceIso = snapshot?.referenceDate;
+    if (referenceType !== 1 && referenceType !== 2) return 0;
+    if (typeof referenceIso !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(referenceIso)) return 0;
+
+    const referenceDate = dateOf(referenceIso);
+    if (!Number.isFinite(referenceDate.getTime()) ||
+        isoOf(referenceDate) !== referenceIso) return 0;
+
+    const offset = (start.getTime() - monday(referenceDate).getTime()) / (7 * dayMs);
+    if (!Number.isInteger(offset)) return 0;
+    return offset % 2 === 0 ? referenceType : 3 - referenceType;
+  }
+
+  const subjectKey = value => String(value ?? "").trim().toLowerCase()
+    .replace(/ё/g, "е").replace(/\s+/g, " ");
+
+  function markLabel(mark) {
+    if (mark.kind === "grade") return String(mark.value ?? "");
+    if (mark.kind === "absence") return "Пропуск";
+    if (mark.kind === "late") return "Опоздание";
+    return `Посещаемость: ${mark.value}`;
+  }
+
+  function marksColumn(marks) {
+    const column = node("div", "", "marks");
+    for (const mark of marks) {
+      column.append(node("span", markLabel(mark), "mark"));
+    }
+    return column;
+  }
+
+  function pairNumber(row) {
+    const value = String(row.pair ?? "").trim();
+    return /^\d+$/.test(value) ? Number(value) : NaN;
+  }
+
+  function matchMarks(marks, visible, all, type) {
+    const byRow = new Map();
+    const loose = [];
+
+    const ordered = visible.slice().sort((a, b) => pairNumber(a) - pairNumber(b));
+    const numbers = ordered.map(pairNumber);
+    const canUseOrder =
+      (type !== 0 || all.every(row => row.week === 0)) &&
+      numbers.every(number => Number.isSafeInteger(number) && number > 0) &&
+      new Set(numbers).size === numbers.length;
+    const scheduleSubjects = ordered.map(row => subjectKey(row.subject));
+
+    for (const mark of marks) {
+      const key = subjectKey(mark.subject);
+      const candidates = (type ? visible : all)
+        .filter(row => subjectKey(row.subject) === key);
+      const sameSubjectMarks = marks.filter(item => subjectKey(item.subject) === key);
+      const slots = new Set(sameSubjectMarks.map(item => item.slot).filter(Boolean));
+      let target = null;
+
+      if (candidates.length === 1 &&
+          visible.includes(candidates[0]) && slots.size <= 1) {
+        target = candidates[0];
+      } else if (
+        canUseOrder &&
+        Array.isArray(mark.daySubjects) &&
+        mark.daySubjects.length === ordered.length &&
+        Number.isInteger(mark.dayIndex) &&
+        mark.dayIndex >= 0 && mark.dayIndex < ordered.length &&
+        scheduleSubjects[mark.dayIndex] === key &&
+        mark.daySubjects.every((subject, index) =>
+          subjectKey(subject) === scheduleSubjects[index]
+        )
+      ) {
+        target = ordered[mark.dayIndex];
+      }
+
+      if (!target) {
+        loose.push(mark);
+        continue;
+      }
+
+      if (!byRow.has(target)) byRow.set(target, []);
+      byRow.get(target).push(mark);
+    }
+
+    return { byRow, loose };
+  }
+
+  function render() {
+    const start = monday(dateOf(activeDate));
+    const end = add(start, 6);
+    const type = weekType(start);
+    const label = type === 1 ? " · Числитель" : type === 2 ? " · Знаменатель" : "";
+
+    $("heading").textContent = `${formatDate.format(start)} — ${formatDate.format(end)}${label}`;
+    $("diary").replaceChildren();
+    $("period").textContent = snapshot?.period || "";
+    if (!snapshot) return;
+
+    const range = bounds();
+
+    for (let day = 0; day < 7; day++) {
+      const date = add(start, day);
+      const iso = isoOf(date);
+      const title = formatDay.format(date);
+      const section = node("section");
+      section.append(node("h3", title[0].toUpperCase() + title.slice(1)));
+
+      const marks = (snapshot.marks ?? []).filter(mark => mark.date === iso);
+      const inRange = range && iso >= range[0] && iso <= range[1];
+      const all = inRange ? snapshot.rows.filter(row => row.day === day) : [];
+      const visible = all.filter(row => row.week === 0 || row.week === type);
+      const { byRow, loose } = matchMarks(marks, visible, all, type);
+
+      if (!range) {
+        section.append(node("p", "Период личного расписания не определён.", "muted"));
+      } else if (!inRange) {
+        section.append(node("p", "Дата вне загруженного периода расписания.", "muted"));
+      }
+
+      for (const row of visible) {
+        const rowMarks = byRow.get(row) ?? [];
+        const line = node("div", "", rowMarks.length ? "lesson has-marks" : "lesson");
+        const info = node("div", "", "lesson-info");
+        info.append(node("strong", row.subject));
+
+        const details = [row.place, row.teacher].filter(Boolean).join(" · ");
+        if (details) info.append(node("small", details));
+
+        line.append(node("span", row.pair, "pair"), info);
+        if (rowMarks.length) line.append(marksColumn(rowMarks));
+        section.append(line);
+      }
+
+      if (inRange && !type && all.some(row => row.week !== 0)) {
+        section.append(node("p", "Тип недели не определён: чередующиеся пары скрыты.", "muted"));
+      } else if (inRange && !visible.length && !marks.length) {
+        section.append(node("p", "Выходной", "muted"));
+      }
+
+      if (loose.length) {
+        const extra = node("div", "", "journal-extra");
+        extra.append(node("small", "Из журнала — без привязки к паре"));
+
+        for (const mark of loose) {
+          const entry = node("div", "", "journal-entry");
+          entry.append(node("span", mark.subject), marksColumn([mark]));
+          extra.append(entry);
+        }
+
+        section.append(extra);
+      }
+
+      $("diary").append(section);
+    }
+  }
+
+  function setBusy(value) {
+    busy = value;
+    for (const id of ["connect", "load", "prev", "next", "today", "go-date"]) {
+      $(id).disabled = value;
+    }
+    $("diary").setAttribute("aria-busy", String(value));
+  }
+
+  async function request(endpoint) {
+    if (busy) return;
+    setBusy(true);
+
+    const isSchedule = endpoint === "schedule";
+    $("status").textContent = isSchedule
+      ? "Загружаю личное расписание…"
+      : "Открываю МПТ…";
+
+    try {
+      const url = isSchedule
+        ? `/api/schedule?date=${encodeURIComponent(activeDate)}`
+        : "/api/connect";
+
+      const response = await fetch(url, { method: "POST", cache: "no-store" });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        if (response.status === 401 && isSchedule) snapshot = null;
+        throw new Error(data?.message || "Сайт не вернул данные.");
+      }
+
+      if (isSchedule) {
+        if (!Array.isArray(data?.rows)) {
+          throw new Error("Ответ не похож на расписание.");
+        }
+        snapshot = data;
+        $("status").textContent = data.journalStatus === "unavailable"
+          ? "Расписание загружено, но журнал МПТ пока недоступен."
+          : "";
+      } else {
+        $("status").textContent = data?.message || "Проверь окно Chromium.";
+      }
+    } catch (err) {
+      const message = err instanceof TypeError
+        ? "Не удалось связаться с локальным сайтом."
+        : err.message;
+      $("status").textContent = message +
+        (snapshot ? " Показано последнее загруженное расписание." : "");
+    } finally {
+      setBusy(false);
+      render();
+    }
+  }
+
+  function showDateError(message = "") {
+    $("date-error").textContent = message;
+    if (message) $("date").setAttribute("aria-invalid", "true");
+    else $("date").removeAttribute("aria-invalid");
+  }
+
+  function goToDate(value) {
+    if (busy) return;
+    const input = $("date");
+    if (!value || value < input.min || value > input.max) return;
+
+    if (+monday(dateOf(value)) !== +monday(dateOf(activeDate))) snapshot = null;
+    activeDate = value;
+    input.value = value;
+    showDateError();
+    render();
+    request("schedule");
+  }
+
+  function moveWeek(direction) {
+    const target = isoOf(add(monday(dateOf(activeDate)), direction * 7));
+    goToDate(target);
+  }
+
+  $("date-form").onsubmit = event => {
+    event.preventDefault();
+    if (busy) return;
+
+    const input = $("date");
+    if (!input.value || !input.validity.valid) {
+      showDateError("Укажи полную дату с 1900 по 2100 год.");
+      input.focus();
+      return;
+    }
+
+    goToDate(input.value);
+  };
+
+  $("date").oninput = () => showDateError();
+
+  $("connect").onclick = () => request("connect");
+  $("load").onclick = () => request("schedule");
+  $("prev").onclick = () => moveWeek(-1);
+  $("next").onclick = () => moveWeek(1);
+  $("today").onclick = () => goToDate(moscowToday());
+
+  for (const id of ["from", "to"]) $(id).onchange = render;
+
+  setupTheme();
+  $("date").value = activeDate;
+  render();
+  request("schedule");
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+**/node_modules/
+**/session/
+**/sessions/
+**/profile/
+**/profiles/
+**/chromium-profile/
+**/user-data/
+**/userdata/
+**/browser-data/
